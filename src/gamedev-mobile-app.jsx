@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Menu, X, Search, ChevronRight, ChevronLeft, Bell, Heart, MessageCircle, Award, User, BookOpen, Compass, Grid, Star, Play, Clock, Shield, HelpCircle, CreditCard, LogIn, TrendingUp, Folder, Wrench, Eye, Users, Zap, Target, Rocket, Monitor, Code, Palette, Download, Lock, Mail, Key, Check, Bookmark, BarChart3, Trophy, Send, ThumbsUp, Filter, Home as HomeIcon, Settings as SettingsIcon } from 'lucide-react';
 
 import heroImg from './assets/hero_studio.png';
@@ -14,6 +14,9 @@ import toolBlenderSuiteImg from "./assets/tool_blender_suite.png";
 import toolAsepritePixelImg from "./assets/tool_aseprite_pixel.png";
 import toolVsCodeEditorImg from "./assets/tool_vscode_editor.png";
 import godotAiAdvancedImg from "./assets/godot_ai_advanced.png";
+import courseCsharpImg from "./assets/course_csharp_fundamentals.jpg";
+import courseBlender3dImg from "./assets/course_blender_3d.jpg";
+import courseGameplayDesignImg from "./assets/course_gameplay_design.jpg";
 
 const G = { background: 'rgba(16,40,28,0.45)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', border: '1px solid rgba(16,185,129,0.12)', borderRadius: 20 };
 const P = { padding: '14px 24px', background: 'linear-gradient(135deg,#059669,#34d399)', color: '#022c22', border: 'none', borderRadius: 14, fontSize: 14, fontWeight: 700, cursor: 'pointer', fontFamily: "'Outfit',sans-serif", boxShadow: '0 4px 20px rgba(16,185,129,0.25)', width: '100%', textAlign: 'center' };
@@ -22,10 +25,10 @@ const A = '#34d399';
 const COURSES = [
   { id: 1, title: 'Unreal Engine 5 : Jeu de tir', engine: 'UE5', level: 'Avance', lessons: 22, img: courseUe5, desc: 'Creez un FPS complet avec UE5.', price: '12,000 DNT', rating: 4.8, students: 1250, duration: '40h', chapters: ['Introduction a UE5', 'Blueprints', 'Level Design', 'Combat', 'IA ennemie', 'Publication'] },
   { id: 2, title: 'Developpement 2D avec Unity', engine: 'Unity', level: 'Debutant', lessons: 15, img: courseUnity, desc: 'Construisez un platformer 2D complet.', price: '8,500 DNT', rating: 4.9, students: 2100, duration: '25h', chapters: ['Setup Unity 2D', 'Sprites', 'Physique 2D', 'Mecaniques', 'UI du jeu', 'Deploiement'] },
-  { id: 3, title: 'Fondamentaux du C#', engine: 'C#', level: 'Intermediaire', lessons: 73, img: null, desc: 'Maitrisez C# pour le game dev.', price: '10,000 DNT', rating: 4.7, students: 890, duration: '55h', chapters: ['Variables', 'Conditions', 'POO', 'Heritage', 'Patterns', 'Projet final'] },
+  { id: 3, title: 'Fondamentaux du C#', engine: 'C#', level: 'Intermediaire', lessons: 73, img: courseCsharpImg, desc: 'Maitrisez C# pour le game dev.', price: '10,000 DNT', rating: 4.7, students: 890, duration: '55h', chapters: ['Variables', 'Conditions', 'POO', 'Heritage', 'Patterns', 'Projet final'] },
   { id: 4, title: 'IA avancée par Godot', engine: 'Godot', level: 'Intermediaire', lessons: 30, img: godotAiAdvancedImg, desc: 'Systemes d\'IA complexes dans Godot.', price: '11,000 DNT', rating: 4.6, students: 650, duration: '35h', chapters: ['Intro IA', 'Pathfinding', 'Behaviour Trees', 'FSM', 'IA groupe', 'Boss AI'] },
-  { id: 5, title: 'Animation 3D avec Blender', engine: 'Blender', level: 'Avance', lessons: 45, img: null, desc: 'Modelisation et animation 3D pour jeux.', price: '14,000 DNT', rating: 4.8, students: 780, duration: '50h', chapters: ['Interface', 'Modelisation', 'UV Mapping', 'Rigging', 'Animation', 'Export'] },
-  { id: 6, title: 'Gameplay Design Avance', engine: 'Unity', level: 'Intermediaire', lessons: 28, img: null, desc: 'Concevez des mecaniques engageantes.', price: '9,500 DNT', rating: 4.5, students: 520, duration: '30h', chapters: ['Principes', 'Mecaniques', 'Equilibrage', 'Level design', 'Playtesting', 'Iteration'] }
+  { id: 5, title: 'Animation 3D avec Blender', engine: 'Blender', level: 'Avance', lessons: 45, img: courseBlender3dImg, desc: 'Modelisation et animation 3D pour jeux.', price: '14,000 DNT', rating: 4.8, students: 780, duration: '50h', chapters: ['Interface', 'Modelisation', 'UV Mapping', 'Rigging', 'Animation', 'Export'] },
+  { id: 6, title: 'Gameplay Design Avance', engine: 'Unity', level: 'Intermediaire', lessons: 28, img: courseGameplayDesignImg, desc: 'Concevez des mecaniques engageantes.', price: '9,500 DNT', rating: 4.5, students: 520, duration: '30h', chapters: ['Principes', 'Mecaniques', 'Equilibrage', 'Level design', 'Playtesting', 'Iteration'] }
 ];
 const PATHS = [
   { id: 1, title: 'Debutant : Vos premiers jeux', desc: 'Apprenez les fondamentaux et creez votre premier jeu 2D', ct: 5, duration: '60h', skills: ['Unity basics', 'C# intro', '2D sprites', 'Game logic'] },
@@ -192,9 +195,8 @@ function HomeView({ stats, open, nav }) {
     </section>
 
     <section style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 12, padding: '20px 12px' }}>
-      {[{ Icon: Users, val: (stats.students / 1000000).toFixed(1) + 'M', lbl: 'Etudiants' }, { Icon: Clock, val: stats.experience, lbl: "Ans d'experience" }, { Icon: BookOpen, val: stats.courses + '+', lbl: 'Cours' }].map((s, i) =>
+      {[{ val: (stats.students / 1000000).toFixed(1) + 'M', lbl: 'Etudiants' }, { val: stats.experience, lbl: "Ans d'experience" }, { val: stats.courses + '+', lbl: 'Cours' }].map((s, i) =>
         <div key={i} style={{ ...G, padding: 16, textAlign: 'center' }}>
-          <s.Icon size={28} color={A} style={{ marginBottom: 8 }} />
           <div style={{ fontSize: 22, fontWeight: 800, color: A, fontFamily: "'Outfit',sans-serif" }}>{s.val}</div>
           <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.5)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>{s.lbl}</div>
         </div>)}
@@ -206,7 +208,6 @@ function HomeView({ stats, open, nav }) {
       <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.45)', marginBottom: 20 }}>Une approche unique pour apprendre le game dev</p>
       <div style={{ display: 'grid', gap: 12 }}>
         {features.map((f, i) => <div key={i} style={{ ...G, padding: 20, textAlign: 'center', animation: `fadeInUp 0.5s ease ${i * 0.1}s both` }}>
-          <f.Icon size={32} color={A} style={{ marginBottom: 8 }} />
           <h3 style={{ fontSize: 14, fontWeight: 700, color: '#f0fdf4', marginBottom: 6, fontFamily: "'Outfit',sans-serif" }}>{f.title}</h3>
           <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', lineHeight: 1.6 }}>{f.desc}</p>
         </div>)}
@@ -242,7 +243,6 @@ function HomeView({ stats, open, nav }) {
       <h2 style={{ fontSize: 26, fontWeight: 800, color: '#f0fdf4', marginBottom: 6, fontFamily: "'Outfit',sans-serif" }}>Categories</h2>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginTop: 16 }}>
         {CATS.slice(0, 4).map((c, i) => <div key={i} onClick={() => open('categories')} style={{ ...G, padding: 16, textAlign: 'center', cursor: 'pointer' }}>
-          <Grid size={24} color={A} style={{ marginBottom: 8 }} />
           <span style={{ fontSize: 13, fontWeight: 600, color: '#f0fdf4' }}>{c}</span>
         </div>)}
       </div>
@@ -386,9 +386,6 @@ function PathsView({ open }) {
     <SH title="Parcours d'apprentissage" subtitle="Progressez etape par etape" />
     <div style={{ padding: '0 16px 32px' }}>
       {PATHS.map((p, i) => <div key={i} style={{ ...G, padding: 24, marginBottom: 12, textAlign: 'center' }}>
-        <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'linear-gradient(135deg,#059669,#34d399)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px' }}>
-          <Compass size={28} color="#022c22" />
-        </div>
         <h3 style={{ fontSize: 16, fontWeight: 700, color: '#f0fdf4', marginBottom: 8, fontFamily: "'Outfit',sans-serif" }}>{p.title}</h3>
         <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', lineHeight: 1.6, marginBottom: 12 }}>{p.desc}</p>
         <div style={{ display: 'flex', justifyContent: 'center', gap: 16, marginBottom: 12 }}>
@@ -435,13 +432,8 @@ function ToolsView({ open }) {
     <SH title="Outils & Ressources" subtitle="Tout ce dont vous avez besoin" />
     <div style={{ padding: '0 16px 32px' }}>
       {TOOLS.map((t, i) => {
-        const Icon = icons[i];
-        const toolImg = getToolImage(t);
         return (
           <div key={i} onClick={() => open('toolDetail', t)} style={{ ...G, padding: 16, marginBottom: 12, display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer' }}>
-            <div style={{ width: 48, height: 48, borderRadius: 14, background: 'linear-gradient(135deg,rgba(16,185,129,0.15),rgba(16,185,129,0.05))', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              {toolImg ? <img src={toolImg} alt={t.name} style={{ width: 32, height: 32, objectFit: 'contain' }} /> : <Icon size={24} color={A} />}
-            </div>
             <div style={{ flex: 1 }}>
               <h3 style={{ fontSize: 14, fontWeight: 700, color: '#f0fdf4', marginBottom: 4, fontFamily: "'Outfit',sans-serif" }}>{t.name}</h3>
               <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', marginBottom: 6 }}>{t.desc}</p>
@@ -642,11 +634,8 @@ function CategoriesView({ onBack, open }) {
       <Img src={categoriesImg} h={160} style={{ borderRadius: 20, marginBottom: 16 }} />
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
         {CATS.map((c, i) => {
-          const Icon = catIcons[i % catIcons.length]; return (
+          return (
             <div key={i} onClick={() => open('search')} style={{ ...G, padding: 20, textAlign: 'center', cursor: 'pointer' }}>
-              <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'linear-gradient(135deg,rgba(16,185,129,0.2),rgba(16,185,129,0.05))', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 10px' }}>
-                <Icon size={24} color={A} />
-              </div>
               <span style={{ fontSize: 13, fontWeight: 600, color: '#f0fdf4' }}>{c}</span>
             </div>);
         })}
@@ -842,7 +831,6 @@ function SubscriptionView({ onBack, open }) {
   return (<div>
     <SH title="Abonnement" subtitle="Choisissez votre formule" onBack={onBack} />
     <div style={{ padding: '16px' }}>
-      <Img src={subscriptionImg} h={160} style={{ borderRadius: 20, marginBottom: 16 }} />
       {[
         { name: 'Gratuit', price: '0 DNT', period: '/mois', features: ['3 cours gratuits', 'Acces communaute', 'Forum support'], popular: false },
         { name: 'Pro', price: '4,900 DNT', period: '/mois', features: ['Tous les cours', 'Certificats', 'Support prioritaire', 'Projets guides', 'Acces hors ligne'], popular: true },
